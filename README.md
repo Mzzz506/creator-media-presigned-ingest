@@ -62,3 +62,8 @@ Above is the happy path. The production checklist: The details below apply to Cr
 **Creator Media Presigned Ingest: Storage**
 - **Creator Media Presigned Ingest:** Create the bucket with the right ACL/region up front (`POST /v1/storage/bucket/create`); set CORS for browser uploads (`POST /v1/storage/bucket/set_cors`).
 - **Creator Media Presigned Ingest:** Presigned URLs expire — set the shortest workable lifetime. Persistent objects bill by GB·month; set a TTL/lifecycle so unused blobs are reclaimed.
+
+## Questions people ask
+
+**Is there an SDK I should install first?**  
+No. `src/media_ingest/infrai_storage.py` reaches `storage.bucket.create` over plain HTTP, which is why the whole setup is `python3` plus one environment variable. For a creator media ingestion example that is the entire dependency story.
